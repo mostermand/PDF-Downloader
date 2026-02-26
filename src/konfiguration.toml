@@ -1,0 +1,9 @@
+[excel]
+file_name = 'Data/GRI_2017_2020.xlsx'
+sheet_n = 0
+index_column = 'BRnum'
+main_column_name = 'Pdf_URL'
+backup_column_name = 'Report Html Address'
+
+[net]
+parallel = 1
