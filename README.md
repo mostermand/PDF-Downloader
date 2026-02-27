@@ -50,3 +50,4 @@ The first function run is `main()`
 - Do unit tests.
 - `download_chunks` has too much interleaved io, perhaps it should be cleaned up.
 - Downloaded pdfs are written to file using synchronous IO. Perhaps switch to using asynchronous io with aiofiles.
+- The program treats empty cells as invalid protocol; should be specially dealt with
