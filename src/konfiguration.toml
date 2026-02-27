@@ -7,3 +7,4 @@ backup_column_name = 'Report Html Address'
 
 [net]
 parallel = 1
+download_folder = 'Rapporter/'
