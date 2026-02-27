@@ -22,21 +22,21 @@ async def download_chunk(chunk, session, log_file):
     for _, (index, row) in zip(range(10), chunk.iterrows()):
         if not (row.iloc[0].startswith("http://") or row.iloc[0].startswith("https://")):
             #other protocol scheme: probably file://
-            log_tasks.append(asyncio.create_task(log_file.write(f"{row.iloc[0]}: Protocol not recognized, not downloading!")))
+            log_tasks.append(asyncio.create_task(log_file.write(f"{row.iloc[0]}: Protocol not recognized, not downloading!\n")))
             continue
         #main_request = requests.get(row.iloc[0], verify=False) #Disable TLS verification, potential security problem
         async with session.get(row.iloc[0], ssl=False) as main_request:
             if main_request.status == 200 and main_request.headers["content-type"].startswith("application/pdf"):
                 with open("rapporter/"+index+".pdf", "wb") as pdf:
                     pdf.write(await main_request.read())
-                    log_tasks.append(asyncio.create_task(log_file.write(f"{row.iloc[0]}: OK")))
+                    log_tasks.append(asyncio.create_task(log_file.write(f"{row.iloc[0]}: OK\n")))
             elif row.iloc[1].startswith("http://") or row.iloc[1].startswith("https://"):
                 #other status codes or not pdf
                 async with session.get(row.iloc[1], ssl=False) as backup_request:  #Disable TLS verification, potential security problem
                     if backup_request.status == 200 and backup_request.headers["content-type"].startswith("application/pdf"):
                         with open("rapporter/"+index+".pdf", "wb") as pdf:
                             pdf.write(await backup_request.read())
-                            log_tasks.append(asyncio.create_task(log_file.write(f"{row.iloc[0]}: OK")))
+                            log_tasks.append(asyncio.create_task(log_file.write(f"{row.iloc[0]}: OK\n")))
     await asyncio.wait(log_tasks)
 
 async def download_columns(columns, net_config):
