@@ -35,15 +35,18 @@ The first function run is `main()`
 - For the main column:
     - Verifies that it is prefixed with the strings: `http://` or `https://`.
     - Do a get request, verify it has status code 200 and `Content-Type: pdf`.
+    - Write pdf to file and log whether it succeded.
 - If that fails do the same for the backup column.
 - `for _, (index, row) in zip(range(10), chunk.iterrows())` is used to limit to 10 iterations
 
 ### Flaws / What more could be done
 - Logging and error:
     - The program needs to log what it is doing, in particular which files it is downloading and which not, so the user can review it and verify that it does the correct thing. This could be a challenge in an asynchronous setting.
-        - aiofiles maybe?
+        - aiofiles has been used as an attempted solution; pdfs need to be switched to async file io.
     - The program should catch more errors and give useful error messages.
 - The program should correctly handle `file://` 'adresses'.
 - The error messages and configuration options are in English; consider changing to Danish.
 - The program disables SSL verification. This is a security problem.
 - Do unit tests.
+- `download_chunks` has too much interleaved io, perhaps it should be cleaned up.
+- Downloaded pdfs are written to file using synchronous IO. Perhaps switch to using asynchronous io with aiofiles.
