@@ -27,11 +27,9 @@ The first function run is `main()`
 - Opens the excel file with pandas and makes a dataframe, `columns`, of the columns given by `main_column_name` `backup_column_name` in konfiguration.toml.
 - asyncio.runs `download_columns(columns, net_config)` with the columns and the \[net\] part of the configuration.
 
-
 `download_columns(columns, net_config)` does the following:
 - Starts an aiohttp session
 - Splits `columns` into `parallel` chunks of equal number of rows, and concurrently inputs them into `download_chunk(chunk, session)` with `asyncio.gather`
-
 
 `async def download_chunk(chunk, session, log_file)` iterates over each row in session and:
 - For the main column:
@@ -48,3 +46,4 @@ The first function run is `main()`
 - The program should correctly handle `file://` 'adresses'.
 - The error messages and configuration options are in English; consider changing to Danish.
 - The program disables SSL verification. This is a security problem.
+- Do unit tests.
